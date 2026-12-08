@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlantCare AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PlantCare AI</p>
+          <h1>Plant leaf disease classifier</h1>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel uploader">
+          <h2>Upload leaf image</h2>
+          <form id="upload-form">
+            <label class="dropzone" for="image-input">
+              <input id="image-input" name="image" type="file" accept="image/*" />
+              <span>Choose a leaf photo</span>
+            </label>
+            <button type="submit">Analyze leaf</button>
+          </form>
+
+          <div id="status" class="status">Awaiting image</div>
+
+          <div id="result-card" class="result-card hidden">
+            <h3>Prediction</h3>
+            <div class="prediction-line">
+              <span id="prediction-name">—</span>
+              <span id="prediction-confidence">—</span>
+            </div>
+            <div class="confidence-bar">
+              <div id="confidence-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel history">
+          <h2>Recent predictions</h2>
+          <ul id="history-list" class="history-list"></ul>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
